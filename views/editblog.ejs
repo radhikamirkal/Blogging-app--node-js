@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Edit Blog</title>
+    <%- include('./partials/style.ejs') %>
+</head>
+<body>
+    <%- include('./partials/topbar.ejs') %>
+    <div class="wrapper">
+        <h2>Edit Blog</h2>
+        <form class="blog-form" method="POST" action="/updateBlog?blogId=<%=blogData._id%>">
+            <input type="text" value="<%=blogData.title%>" name="title" placeholder="Title">
+            <br><br>
+            <textarea name="content"  placeholder="Content"><%=blogData.body%></textarea>
+            <br><br>
+            <input type="submit" value="Edit">
+            <% if (typeof message !== 'undefined' && message) { %>
+    <p><%= message %></p>
+<% } %>
+        
+        </form>
+    </div>
+   
+</body>
+</html>

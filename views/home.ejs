@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Home</title>
+    <%- include('./partials/style.ejs') %>
+</head>
+<body>
+    <%- include('./partials/topbar.ejs') %>
+     <% if (blogData.length>0) {
+        for(let i=0;i<blogData.length;i++) { %>
+            <div class="blog-card">
+                <div class="blog-title">
+                    <h3><%= blogData[i].title %></h3>
+                </div>
+                <div class="blog-body">
+                    <p><%= blogData[i].body %></p>
+                </div> 
+                
+            </div>
+        %>
+        <p><%= message %></p>
+    <% }} %>
+
+    <div class="pagination">
+        <% for(let i=1;i<=pages;i++){ %>
+            <a href="/?page=<%=i%>" <% if(i==current){%>class="activepage" <%}%>>
+                <%=i%>
+            </a>
+        <% } %>
+    </div>
+</body>
+</html>

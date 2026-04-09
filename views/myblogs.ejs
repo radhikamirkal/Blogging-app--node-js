@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Blogs</title>
+    <%- include('./partials/style.ejs') %>
+</head>
+<body>
+    <%- include('./partials/topbar.ejs') %>
+   <a class="add-button" href="/addBlog">Add Blog</a>
+    <% if (blogData.length>0) {
+        for(let i=0;i<blogData.length;i++) { %>
+            <div class="blog-card">
+                <div class="blog-title">
+                    <h3><%= blogData[i].title %></h3>
+                </div>
+                <div class="blog-body">
+                    <p><%= blogData[i].body %></p>
+                </div> 
+                <div class="blog-actions">
+                    <a class="edit-button" href="/editblog?blogId=<%=blogData[i]._id%> ">Edit</a>
+                    <a class="delete-button" href="/deleteBlog?blogId=<%=blogData[i]._id%> ">Delete</a>
+                </div>
+            </div>
+        %>
+        <p><%= message %></p>
+    <% }} %>
+</body>
+</html>
